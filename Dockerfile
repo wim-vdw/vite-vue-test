@@ -11,7 +11,7 @@ RUN npm run build
 FROM nginx:stable-alpine AS final
 
 # 1. Custom Nginx Configuration Setup
-RUN rm /etc/nginx/nginx.conf
+RUN rm /etc/nginx/nginx.conf /etc/nginx/conf.d/default.conf
 COPY nginx-main.conf /etc/nginx/nginx.conf
 COPY nginx.conf /etc/nginx/conf.d/
 
